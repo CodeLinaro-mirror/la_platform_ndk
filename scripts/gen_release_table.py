@@ -76,11 +76,11 @@ class Artifact:
     @property
     def pretty_host(self) -> str:
         return {
-            "darwin": "macOS",
+            "darwin": "macOS (arm64/x86_64)",
             "linux": "Linux (x86_64)",
             "linux-x86_64": "Linux (x86_64)",
-            "linux-arm64": "Linux (Arm64)",
-            "windows": "Windows",
+            "linux-arm64": "Linux (arm64)",
+            "windows": "Windows (x86_64)",
         }[self.host]
 
     @classmethod
