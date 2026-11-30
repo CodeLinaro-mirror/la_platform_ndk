@@ -17,12 +17,14 @@ directly, see the [build system maintainers guide].
 - Lollipop (APIs 21 and 22) is no longer supported. The minimum OS supported by
   the NDK is Marshmallow (API level 23). See [Issue 2188] for details.
 
-- NDK now supports Linux Arm64 as a host. We now provide both toolchains, sysroots,
-  and other NDK tools all working on Linux Arm64. As a result of supporting Linux Arm64,
+- NDK now supports Linux Arm64 as a host but it is an alpha release. We now provide both toolchains,
+  sysroots, and other NDK tools all working on Linux Arm64. As a result of supporting Linux Arm64,
   we have dropped some NDK tools (shaderc and yasm). These are also mentioned in the Changes below.
 
 - We have removed deprecated cpufeatures and ndk_helper libraries because they can be found in other
   places like [cpu_features] and teapot samples in [ndk-samples].
+
+- The next NDK release (r32) will require glibc 2.27 for all Linux architectures (x86_64 and arm64).
 
 ## Changes
 
