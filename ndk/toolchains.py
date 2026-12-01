@@ -207,14 +207,19 @@ class Sysroot:
         libraries. These may be split across multiple directories.
         """
         lib_dirs = []
-        if not self.target.is_musl:
-            lib_dirs.append(self.path
-            / {
-                Host.Darwin: "lib/gcc/i686-apple-darwin11/4.2.1",
-                Host.Linux: "lib/gcc/x86_64-linux/4.8.3",
-                Host.Windows64: "lib/gcc/x86_64-w64-mingw32/4.8.3",
-            }[self.target])
-        if self.target != Host.Darwin:
+        if not self.target.is_musl and not self.target.is_windows:
+            lib_dirs.append(
+                self.path
+                / {
+                    Host.Darwin: "lib/gcc/i686-apple-darwin11/4.2.1",
+                    # TODO: http://b/570010814 - Remove once Linux host uses
+                    # the source-built glibc sysroot.
+                    Host.Linux: "lib/gcc/x86_64-linux/4.8.3",
+                }[self.target]
+            )
+        if self.target == Host.Windows64:
+            lib_dirs.append(self.path / self.triple / "lib")
+        elif self.target != Host.Darwin:
             lib_dirs.append(self.path / self.triple / "lib64")
         return lib_dirs
 
@@ -236,10 +241,7 @@ class Sysroot:
                 ndk.paths.ANDROID_DIR
                 / "prebuilts/build-tools/sysroots/aarch64-unknown-linux-musl"
             )
-        return (
-            ndk.paths.ANDROID_DIR
-            / "prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8"
-        )
+        return ndk.paths.ANDROID_DIR / "prebuilts/mingw"
 
     @property
     def sysroot(self) -> Path:
@@ -318,9 +320,11 @@ class ClangToolchain(Toolchain):
     @property
     def lib_dirs(self) -> List[Path]:
         lib_dirs = self.sysroot.lib_dirs
-        # libc++ library path. Static only for Windows.
+        # libc++ and libunwind library path. Static only for Windows.
         if self.target.is_windows:
-            lib_dirs.append(self.path_for_host(self.target) / "lib64")
+            lib_dirs.append(
+                self.path_for_host(self.target) / "lib/x86_64-w64-windows-gnu"
+            )
         else:
             lib_dirs.append(self.path / "lib64")
         return lib_dirs
@@ -339,7 +343,13 @@ class ClangToolchain(Toolchain):
         ]
 
         if self.target.is_windows:
-            flags.append("-I" + str(self.path_for_host(self.target) / "include/c++/v1"))
+            win_include = self.path_for_host(self.target) / "include"
+            flags.extend(
+                [
+                    f"-I{win_include}/x86_64-w64-windows-gnu/c++/v1",
+                    f"-I{win_include}/c++/v1",
+                ]
+            )
 
         if self.target == Host.Darwin:
             flags.extend(self.darwin_sdk.flags)
@@ -367,6 +377,8 @@ class ClangToolchain(Toolchain):
 
         if self.target.is_musl:
             flags.append("-rtlib=compiler-rt")
+        if self.target.is_windows:
+            flags.extend(["-rtlib=compiler-rt", "--unwindlib=libunwind"])
 
         return flags
 
