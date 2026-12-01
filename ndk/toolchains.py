@@ -21,7 +21,7 @@ from typing import Dict, List
 import ndk.paths
 from ndk.hosts import Host, get_default_host
 
-CLANG_VERSION = "clang-r614150"
+CLANG_VERSION = "clang-r639965"
 
 
 HOST_TRIPLE_MAP = {

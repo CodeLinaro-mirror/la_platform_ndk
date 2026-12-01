@@ -1,4 +1,6 @@
 APP_STL := c++_static
+# Suppress libc++ [[gnu::warn_unused]] errors in gtest-typed-test_test.h.
+APP_CPPFLAGS := -D_LIBCPP_DISABLE_UNUSED_STRUCT_WARNINGS
 APP_MODULES := \
     googletest-death-test-test \
     googletest-filepath-test \
