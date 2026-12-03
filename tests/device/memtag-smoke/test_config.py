@@ -16,9 +16,5 @@ def run_unsupported(test: TestCase, device: DeviceConfig) -> str | None:
     return None
 
 
-def run_broken(test: TestCase, device: DeviceConfig) -> tuple[str | None, str | None]:
-    return None, None
-
-
 def extra_cmake_flags() -> list[str]:
     return ["-DANDROID_SANITIZE=memtag"]
