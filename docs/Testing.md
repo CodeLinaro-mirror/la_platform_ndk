@@ -488,25 +488,3 @@ which is the normal case. `suites` selects which test suites to build. Valid
 entries in this list are the directory names within `tests`, with the exception
 of `ndk-stack`. In other words (at the time of writing), `build`, `device`, and
 `libc++` are valid items.
-
-## Windows VMs
-
-Warning: the process below hasn't been tested in a very long time. Googlers
-should refer to http://go/ndk-windows-vm for slightly more up-to-date Google-
-specific setup instructions, but http://go/windows-cloudtop may be easier.
-
-Windows testing can be done on Windows VMs in Google Compute Engine. To create
-one:
-
-* Install the [Google Cloud SDK](https://cloud.google.com/sdk/).
-* Run `scripts/create_windows_instance.py $PROJECT_NAME $INSTANCE_NAME`
-    * The project name is the name of the project you configured for the VMs.
-    * The instance name is whatever name you want to use for the VM.
-
-This process will create a `secrets.py` file in the NDK project directory that
-contains the connection information.
-
-The VM will have Chrome and Git installed and WinRM will be configured for
-remote command line access.
-
-TODO: Implement `run_tests.py --remote-build`.

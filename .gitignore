@@ -5,7 +5,6 @@ Thumbs.db
 local.properties
 build.xml
 /host-tools/
-/secrets.py
 /.idea
 
 # https://github.com/github/gitignore/blob/master/Python.gitignore

@@ -36,7 +36,7 @@ Linux dependencies are listed in the [Dockerfile]. You can use docker to build
 the NDK:
 
 ```bash
-docker build -t ndk-dev infra/docker
+docker build -t ndk-dev infra/ci_docker
 docker run -it -u $UID -v `realpath ..`:/src -w /src/ndk ndk-dev ./checkbuild.py
 ```
 
@@ -45,7 +45,7 @@ Building on Mac OS X has similar dependencies as Linux, but also requires Xcode.
 Running tests requires that `adb` is in your `PATH`. This is provided as part of
 the [Android SDK].
 
-[Dockerfile]: ../infra/docker/Dockerfile
+[Dockerfile]: ../infra/ci_docker/Dockerfile
 [Android SDK]: https://developer.android.com/studio/index.html#downloads
 
 ## Python environment setup

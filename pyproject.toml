@@ -69,7 +69,6 @@ exclude = [
   "^parse_elfnote.py$",
   "^scripts/update_dac.py$",
   "^scripts/gen_release_table.py$",
-  "^scripts/create_windows_instance.py$",
 ]
 
 [tool.pylint]
