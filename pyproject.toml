@@ -67,7 +67,6 @@ exclude = [
   "^tests/",
   "^build/tools/make_standalone_toolchain.py$",
   "^parse_elfnote.py$",
-  "^scripts/update_dac.py$",
   "^scripts/gen_release_table.py$",
 ]
 
