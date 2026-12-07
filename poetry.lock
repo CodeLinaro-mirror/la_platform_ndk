@@ -414,20 +414,6 @@ files = [
 ]
 
 [[package]]
-name = "gdbrunner"
-version = "0.0.1"
-description = "Common helpers of ndk-gdb and gdbclient."
-optional = false
-python-versions = "*"
-groups = ["dev"]
-files = []
-develop = false
-
-[package.source]
-type = "directory"
-url = "sources/gdbrunner"
-
-[[package]]
 name = "idna"
 version = "3.10"
 description = "Internationalized Domain Names in Applications (IDNA)"
@@ -1109,4 +1095,4 @@ propcache = ">=0.2.0"
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "1967b85652c25a0dd7aeda4054ea781a5baff1d04ec89b3880f9aea91ba13dbe"
+content-hash = "a64d5247f2278d05e5cc0f72c404a8d8ef38951f6568f84eee7137286dba06df"
